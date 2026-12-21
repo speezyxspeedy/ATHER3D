@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090e1a" />
+    <title>Aether3D · World, Weather, Destruction &amp; AI Benchmark Labs</title>
+    <link rel="stylesheet" href="./world-labs.css" />
+  </head>
+  <body>
+    <canvas id="world-lab-canvas" aria-label="Aether3D World Benchmark Viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D · WORLD LABS</span>
+        <h1>Environment, Weather, Destruction &amp; AI Advisor</h1>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="World Benchmark Tabs">
+        <button id="tab-urban" class="tab-btn active" data-tab="urban">1. Urban + Weather</button>
+        <button id="tab-highlands" class="tab-btn" data-tab="highlands">2. Triplanar + Water + HDRI</button>
+        <button id="tab-destruction" class="tab-btn" data-tab="destruction">3. Destruction + POM + Decals</button>
+        <button id="tab-advisor" class="tab-btn" data-tab="advisor">4. AI Scene Advisor + BVH</button>
+      </nav>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="./graphics-lab.html">Materials &amp; Shaders</a>
+        <a class="nav-pill" href="./fps.html">VANGUARD ZERO FPS →</a>
+      </div>
+    </header>
+
+    <aside class="controls-panel" aria-label="World & Weather Controls">
+      <div class="control-group">
+        <label for="sel-weather">Weather &amp; Surface State</label>
+        <select id="sel-weather">
+          <option value="clear">Clear Daylight</option>
+          <option value="rain">Rain + Asphalt Puddles</option>
+          <option value="heavy_rain">Heavy Rain + Ripples</option>
+          <option value="thunderstorm">Thunderstorm + Lightning</option>
+          <option value="fog">Volumetric Height Fog</option>
+          <option value="snow">Snow Accumulation</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sel-time">Time of Day</label>
+        <select id="sel-time">
+          <option value="dawn">Dawn</option>
+          <option value="day" selected>Midday</option>
+          <option value="golden_hour">Golden Hour</option>
+          <option value="dusk">Dusk</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="rng-pom">Brick POM Depth <span id="val-pom">0.04</span></label>
+        <input id="rng-pom" type="range" min="0" max="0.12" step="0.005" value="0.04" />
+      </div>
+
+      <div class="toggles">
+        <label class="chk"><input id="chk-volfog" type="checkbox" checked /> Volumetric Fog</label>
+        <label class="chk"><input id="chk-dof" type="checkbox" /> Depth of Field</label>
+        <label class="chk"><input id="chk-motion" type="checkbox" /> Motion Blur</label>
+      </div>
+
+      <div class="actions">
+        <button id="btn-shatter" type="button" class="action-btn">Shatter Next Crate</button>
+        <button id="btn-decal" type="button" class="action-btn secondary">Stamp Decal</button>
+        <button id="btn-autofix" type="button" class="action-btn secondary">Run AI Auto-Fixes</button>
+      </div>
+    </aside>
+
+    <section id="advisor-drawer" class="advisor-drawer hidden" aria-label="AI Scene Visual Advisor Output">
+      <div class="advisor-header">
+        <strong>AI Scene Advisor &amp; BVH Profiler</strong>
+        <span id="advisor-score" class="score-pill">Score: —</span>
+      </div>
+      <pre id="advisor-log">Running scene quality diagnostics...</pre>
+    </section>
+
+    <footer id="world-diag" role="status" aria-live="polite">Initializing Aether3D World Labs...</footer>
+
+    <script type="module" src="./world-labs.ts"></script>
+  </body>
+</html>

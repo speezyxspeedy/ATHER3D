@@ -1,0 +1,205 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #edf5f5;
+  background: #09131c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  height: 82px;
+  align-items: center;
+  gap: 28px;
+  padding: 0 36px;
+  border-bottom: 1px solid rgb(170 209 218 / 11%);
+  background: linear-gradient(180deg, rgb(8 16 24 / 94%), rgb(8 16 24 / 68%));
+}
+
+.back-link {
+  color: #a7bbc3;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.back-link:hover { color: #80f0d1; }
+
+.brand {
+  margin-right: auto;
+  color: #eaf5f3;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.brand span, .brand b { color: #67dfc1; }
+.brand b { margin: 0 9px; opacity: 0.55; }
+
+.stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stats div { display: grid; gap: 4px; }
+.stats small { color: #829ba6; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; }
+.stats strong { color: #effbf7; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+button { font: inherit; }
+
+.pause-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(177 218 222 / 24%);
+  border-radius: 9px;
+  color: #d7e8e8;
+  background: rgb(255 255 255 / 5%);
+  cursor: pointer;
+}
+
+.pause-button:hover { border-color: #67dfc1; color: #67dfc1; }
+
+.objective {
+  position: fixed;
+  z-index: 1;
+  top: 100px;
+  left: 36px;
+  margin: 0;
+  color: #aac0c7;
+  font-size: 13px;
+  text-shadow: 0 2px 8px #061016;
+}
+
+.controls-hint {
+  position: fixed;
+  z-index: 1;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  border: 1px solid rgb(170 209 218 / 13%);
+  border-radius: 10px;
+  color: #d8e8e8;
+  background: rgb(8 16 24 / 76%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.controls-hint span { color: #8098a2; font-size: 9px; }
+.controls-hint i { width: 3px; height: 3px; margin: 0 2px; border-radius: 50%; background: #67dfc1; }
+
+.overlay {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(5 11 16 / 38%);
+  backdrop-filter: blur(5px);
+}
+
+.overlay[hidden] { display: none; }
+
+.dialog {
+  width: min(460px, 100%);
+  padding: 38px;
+  border: 1px solid rgb(171 220 222 / 19%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgb(17 33 42 / 97%), rgb(9 20 29 / 97%));
+  box-shadow: 0 28px 100px rgb(0 0 0 / 45%);
+}
+
+.kicker {
+  margin: 0 0 14px;
+  color: #67dfc1;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 56px);
+  letter-spacing: -0.06em;
+}
+
+#overlay-description {
+  margin: 14px 0 24px;
+  color: #a6bbc1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.primary-button {
+  min-width: 150px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #052018;
+  background: #67dfc1;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.primary-button:hover { background: #9af4dc; }
+
+.gamepad-hint {
+  margin: 18px 0 0;
+  color: #748c96;
+  font-size: 11px;
+}
+
+.notice {
+  position: fixed;
+  z-index: 1;
+  bottom: 26px;
+  left: 50%;
+  margin: 0;
+  color: #8bf0d3;
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: 0 2px 12px #061016;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 680px) {
+  .hud { height: 72px; gap: 16px; padding: 0 16px; }
+  .brand { font-size: 10px; letter-spacing: 0.09em; }
+  .stats { gap: 14px; }
+  .stats small { font-size: 8px; }
+  .stats strong { font-size: 14px; }
+  .back-link { font-size: 0; }
+  .back-link::before { content: "←"; font-size: 18px; }
+  .objective { top: 84px; left: 16px; max-width: 70vw; font-size: 11px; }
+  .controls-hint { right: 12px; bottom: 12px; gap: 6px; padding: 10px; font-size: 8px; }
+  .controls-hint span { font-size: 8px; }
+  .dialog { padding: 28px; }
+}

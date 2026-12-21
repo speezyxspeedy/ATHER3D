@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aether3D — Stylized Rendering &amp; Shader Research Lab</title>
+    <link rel="stylesheet" href="./shader-lab.css" />
+  </head>
+  <body>
+    <canvas id="shader-lab-canvas"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D</span>
+        <h1>Graphics &amp; Stylized Shader Research Lab</h1>
+      </div>
+      <nav class="mode-tabs" id="mode-tabs">
+        <button class="tab active" data-mode="water">Anime Water &amp; Ripples</button>
+        <button class="tab" data-mode="grass">Stylized Grass &amp; Wind</button>
+        <button class="tab" data-mode="materials">Toon vs PBR Materials</button>
+        <button class="tab" data-mode="graph">Shader Graph Compiler</button>
+      </nav>
+      <div class="telemetry" id="telemetry">FPS -- | Draw -- | Tris --</div>
+    </header>
+
+    <aside class="inspector" id="inspector">
+      <section class="panel-group">
+        <h2>Atmosphere &amp; Sky</h2>
+        <div class="btn-row" id="sky-buttons">
+          <button class="pill active" data-sky="day">Day</button>
+          <button class="pill" data-sky="sunrise">Sunrise</button>
+          <button class="pill" data-sky="sunset">Sunset</button>
+          <button class="pill" data-sky="night">Night</button>
+        </div>
+      </section>
+
+      <section class="panel-group" id="controls-water">
+        <h2>Stylized Water &amp; Ripples</h2>
+        <label>
+          Water Preset
+          <select id="water-preset">
+            <option value="anime_lagoon">Anime Lagoon</option>
+            <option value="shallow_pond">Shallow Pond</option>
+            <option value="tropical_reef">Tropical Reef</option>
+            <option value="moonlit_cove">Moonlit Cove</option>
+          </select>
+        </label>
+        <label>
+          Wave Height <span id="val-wave-height">0.12</span>
+          <input id="wave-height" type="range" min="0.02" max="0.35" step="0.01" value="0.12" />
+        </label>
+        <label>
+          Wave Speed <span id="val-wave-speed">1.20</span>
+          <input id="wave-speed" type="range" min="0.2" max="2.5" step="0.05" value="1.20" />
+        </label>
+        <button class="action-btn" id="emit-ripple">Emit Concentric Ripple</button>
+        <div class="readout" id="ripple-readout">Active Ripples: 0 | Wave Peak: 0.00</div>
+      </section>
+
+      <section class="panel-group hidden" id="controls-grass">
+        <h2>Grass Field &amp; Trampling</h2>
+        <label>
+          Biome Preset
+          <select id="grass-preset">
+            <option value="meadow">Sunlit Meadow</option>
+            <option value="alpine">Alpine Wind</option>
+            <option value="autumn">Autumn Steppe</option>
+            <option value="enchanted">Enchanted Glade</option>
+          </select>
+        </label>
+        <label>
+          Wind Strength <span id="val-wind-strength">0.28</span>
+          <input id="wind-strength" type="range" min="0.0" max="0.8" step="0.02" value="0.28" />
+        </label>
+        <label>
+          Wind Speed <span id="val-wind-speed">2.20</span>
+          <input id="wind-speed" type="range" min="0.2" max="5.0" step="0.1" value="2.20" />
+        </label>
+        <label>
+          Rock Trample Radius <span id="val-trample-radius">1.40</span>
+          <input id="trample-radius" type="range" min="0.4" max="3.0" step="0.1" value="1.40" />
+        </label>
+        <div class="readout" id="grass-readout">Instances: -- | Seeded Area-Weighted</div>
+      </section>
+
+      <section class="panel-group hidden" id="controls-materials">
+        <h2>Toon vs PBR Comparison</h2>
+        <label>
+          Toon Cel Bands <span id="val-toon-bands">3</span>
+          <input id="toon-bands" type="range" min="2" max="6" step="1" value="3" />
+        </label>
+        <label>
+          Rim Light Strength <span id="val-rim-strength">0.55</span>
+          <input id="rim-strength" type="range" min="0.0" max="1.2" step="0.05" value="0.55" />
+        </label>
+        <div class="readout">Left-to-Right: Anime Toon · Clearcoat PBR · Procedural Stone · Procedural Wood</div>
+      </section>
+
+      <section class="panel-group hidden" id="controls-graph">
+        <h2>Node Shader Graph</h2>
+        <label>
+          Graph Preset
+          <select id="graph-preset">
+            <option value="water">Voronoi Stylized Water</option>
+            <option value="toon">Anime Cel Toon</option>
+            <option value="stone">Procedural FBM Stone</option>
+          </select>
+        </label>
+        <div class="btn-row" id="graph-lang-buttons">
+          <button class="pill active" data-lang="glsl">GLSL ES 3.00</button>
+          <button class="pill" data-lang="wgsl">WGSL</button>
+        </div>
+        <div class="readout" id="graph-meta">Nodes: -- | Chunks: --</div>
+        <pre class="code-preview" id="graph-code"></pre>
+      </section>
+    </aside>
+
+    <script type="module" src="./shader-lab.ts"></script>
+  </body>
+</html>

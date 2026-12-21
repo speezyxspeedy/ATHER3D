@@ -1,0 +1,13 @@
+export { Vector2 } from './Vector2.js';
+export { Vector3 } from './Vector3.js';
+export { Vector4 } from './Vector4.js';
+export { Euler, type EulerOrder } from './Euler.js';
+export { Quaternion } from './Quaternion.js';
+export { Matrix3 } from './Matrix3.js';
+export { Matrix4, type DecomposedTransform } from './Matrix4.js';
+export { Plane, Ray, Sphere, Box3 } from './Spatial.js';
+export { Sphere as BoundingSphere, Box3 as BoundingBox } from './Spatial.js';
+export { Frustum } from './Frustum.js';
+export { Spherical, Cylindrical } from './Coordinates.js';
+export { Color } from './Color.js';
+export { clamp, lerp, inverseLerp, smoothstep, damp } from './MathUtils.js';

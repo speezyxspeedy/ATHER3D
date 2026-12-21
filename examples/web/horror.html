@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Hollow — Aether3D Survival Horror</title>
+    <link rel="stylesheet" href="/horror.css" />
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="stat-group">
+          <div class="stat-label">HEALTH</div>
+          <div class="bar"><div id="health-fill" class="fill health"></div></div>
+          <div class="stat-label">STAMINA</div>
+          <div class="bar"><div id="stamina-fill" class="fill stamina"></div></div>
+        </div>
+        <div class="objective-box">
+          <div id="objective-text">Relics: 0 / 3</div>
+          <div id="inventory-text">Inventory: Empty</div>
+          <div id="ai-alert-text" class="alert-quiet">Stalker: Patrolling</div>
+        </div>
+      </div>
+      <div id="prompt-text" class="prompt hidden">Press [E] to collect relic</div>
+      <div class="controls-hint">WASD Move · Shift Sprint · Space Jump · F Flashlight · E Interact · Esc Pause</div>
+    </div>
+
+    <div id="menu-overlay" class="overlay">
+      <div class="panel">
+        <h1 id="menu-title">SHADOW HOLLOW</h1>
+        <p id="menu-subtitle">Aether3D Survival Horror Reference Game</p>
+        <div id="menu-buttons" class="btn-col">
+          <button id="btn-play" type="button">New Game</button>
+          <button id="btn-continue" type="button" disabled>Continue Saved Game</button>
+          <button id="btn-settings" type="button">Settings</button>
+        </div>
+        <div id="settings-panel" class="settings hidden">
+          <label>Audio Volume <input id="opt-audio" type="checkbox" checked /></label>
+          <label>Flashlight Start On <input id="opt-flashlight" type="checkbox" checked /></label>
+          <button id="btn-settings-back" type="button">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <div class="btn-col">
+          <button id="btn-resume" type="button">Resume</button>
+          <button id="btn-save" type="button">Save Progress</button>
+          <button id="btn-restart" type="button">Restart</button>
+          <button id="btn-main-menu" type="button">Main Menu</button>
+        </div>
+        <p id="save-feedback" class="feedback"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/horror.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    { "path": "../cameras" },
+    { "path": "../core" },
+    { "path": "../ecs" },
+    { "path": "../geometry" },
+    { "path": "../gameplay" },
+    { "path": "../gltf" },
+    { "path": "../lighting" },
+    { "path": "../materials" },
+    { "path": "../math" },
+    { "path": "../postprocessing" },
+    { "path": "../renderer-webgl2" },
+    { "path": "../renderer-webgpu" },
+    { "path": "../rendering" },
+    { "path": "../scene" },
+    { "path": "../textures" }
+  ]
+}

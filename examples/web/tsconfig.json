@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo"
+  },
+  "include": ["main.ts", "game.ts", "horror.ts", "racing.ts", "eclipse.ts", "black-veil.ts", "shader-lab.ts", "graphics-lab.ts", "world-labs.ts", "volumetric-labs.ts", "stylized-labs.ts", "phase2-labs.ts", "forge-labs.ts", "car-benchmark.ts", "animation-studio.ts", "aaa-benchmark.ts", "fps.ts", "fps/**/*.ts"],
+  "references": [
+    { "path": "../../packages/engine" },
+    { "path": "../../packages/ai" },
+    { "path": "../../packages/editor" },
+    { "path": "../../packages/exporters" },
+    { "path": "../../packages/inventory" },
+    { "path": "../../packages/loaders" },
+    { "path": "../../packages/modeling" },
+    { "path": "../../packages/navigation" },
+    { "path": "../../packages/particles" },
+    { "path": "../../packages/profiler" },
+    { "path": "../../packages/quests" },
+    { "path": "../../packages/rendering" },
+    { "path": "../../packages/save" },
+    { "path": "../../packages/shader-graph" },
+    { "path": "../../packages/shaders" },
+    { "path": "../../packages/survival" },
+    { "path": "../../packages/terrain" },
+    { "path": "../../packages/textures" },
+    { "path": "../../packages/vegetation" },
+    { "path": "../../packages/vehicles" },
+    { "path": "../../packages/water" }
+  ]
+}

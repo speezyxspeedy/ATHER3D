@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e18" />
+    <title>Aether3D · Ultimate Graphics & Texture Laboratory</title>
+    <link rel="stylesheet" href="./graphics-lab.css" />
+  </head>
+  <body>
+    <canvas id="graphics-lab-canvas" aria-label="Aether3D Graphics and Texture Laboratory viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D · LAB</span>
+        <h1>Graphics &amp; Texture Engineering Lab</h1>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Laboratory Modes">
+        <button id="tab-materials" class="tab-btn active" data-mode="materials" role="tab">1. Universal Materials (70)</button>
+        <button id="tab-textures" class="tab-btn" data-mode="textures" role="tab">2. Textures &amp; Weathering (57)</button>
+        <button id="tab-shaders" class="tab-btn" data-mode="shaders" role="tab">3. Shader &amp; VFX Runtime</button>
+        <button id="tab-stylized" class="tab-btn" data-mode="stylized" role="tab">4. Stylized &amp; Water</button>
+      </nav>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="./fps.html">VANGUARD ZERO FPS →</a>
+        <a class="nav-pill" href="./index.html">Home</a>
+      </div>
+    </header>
+
+    <aside class="controls-panel" aria-label="Live Material and Post-Processing Controls">
+      <div class="control-group">
+        <label for="sel-family">Universal Family</label>
+        <select id="sel-family">
+          <option value="metals">Metals &amp; Alloys</option>
+          <option value="dielectrics">Glass, Stone &amp; Wood</option>
+          <option value="organic">Polymers, Fabric &amp; Skin</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="rng-wetness">Surface Wetness <span id="val-wetness">0.12</span></label>
+        <input id="rng-wetness" type="range" min="0" max="1" step="0.05" value="0.12" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-wear">Wear &amp; Roughness <span id="val-wear">0.15</span></label>
+        <input id="rng-wear" type="range" min="0" max="1" step="0.05" value="0.15" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-detail">RNM Detail Normal <span id="val-detail">0.75</span></label>
+        <input id="rng-detail" type="range" min="0" max="1.8" step="0.05" value="0.75" />
+      </div>
+
+      <div class="control-group">
+        <label for="sel-blend">Layer Blend Mode</label>
+        <select id="sel-blend">
+          <option value="rust">Rust Oxidation</option>
+          <option value="moss">Forest Moss</option>
+          <option value="snow">Alpine Snow</option>
+          <option value="wetness">Porosity Wetness</option>
+          <option value="dirt">Grime / Dirt</option>
+          <option value="peeling_paint">Peeling Paint</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="rng-blend-amt">Weathering Blend <span id="val-blend-amt">0.46</span></label>
+        <input id="rng-blend-amt" type="range" min="0" max="1" step="0.05" value="0.46" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-dissolve">Dissolve Cutoff <span id="val-dissolve">0.34</span></label>
+        <input id="rng-dissolve" type="range" min="0.05" max="0.92" step="0.02" value="0.34" />
+      </div>
+
+      <div class="toggles">
+        <label class="chk"><input id="chk-shafts" type="checkbox" checked /> Sun Shafts</label>
+        <label class="chk"><input id="chk-grade" type="checkbox" checked /> Color Grade</label>
+        <label class="chk"><input id="chk-ssao" type="checkbox" checked /> SSAO</label>
+        <button id="btn-decal" type="button" class="action-btn">Stamp Surface Decal</button>
+      </div>
+    </aside>
+
+    <footer id="diag-report" role="status" aria-live="polite">Initializing Aether3D Graphics &amp; Texture Lab...</footer>
+
+    <script type="module" src="./graphics-lab.ts"></script>
+  </body>
+</html>

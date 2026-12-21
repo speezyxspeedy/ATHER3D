@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aether3D — Automotive Visual Benchmark</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1018; color: #f1f5f9; font-family: system-ui, sans-serif; }
+      #viewport { width: 100%; height: 100%; display: block; }
+      .bar {
+        position: fixed; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap;
+        align-items: center; justify-content: space-between; padding: 10px 14px;
+        background: rgba(10, 15, 28, 0.8); border: 1px solid rgba(148, 195, 255, 0.25); border-radius: 10px;
+      }
+      .group { display: flex; gap: 6px; flex-wrap: wrap; }
+      button {
+        background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35);
+        padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+      }
+      button.active, button:hover { border-color: #38bdf8; color: #fff; background: rgba(56, 189, 248, 0.2); }
+      .stats { font-family: ui-monospace, monospace; font-size: 12px; color: #7dd3fc; }
+    </style>
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+    <div class="bar">
+      <div class="group" id="cam-btns">
+        <button class="active" data-cam="hero">3/4 Hero</button>
+        <button data-cam="front">Front</button>
+        <button data-cam="rear">Rear</button>
+        <button data-cam="side">Side</button>
+        <button data-cam="wheel">Wheel &amp; Brake</button>
+      </div>
+      <div class="group" id="time-btns">
+        <button class="active" data-time="day">Daytime</button>
+        <button data-time="sunset">Golden Hour</button>
+        <button data-time="night">Nighttime</button>
+      </div>
+      <div class="stats" id="stats">FPS -- | WebGL2 IBL + Clearcoat + 4-Cascade Shadows</div>
+    </div>
+    <script type="module" src="/car-benchmark.ts"></script>
+  </body>
+</html>

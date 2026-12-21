@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROJECT BLACK VEIL — Aether3D Tactical RPG Shooter</title>
+    <link rel="stylesheet" href="/black-veil.css" />
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="card">
+          <div class="row-between">
+            <span id="lvl-text" class="accent">LVL 1</span>
+            <span id="map-text" class="muted">DEAD CITY</span>
+          </div>
+          <div class="bar-label">HEALTH <span id="hp-val">120/120</span></div>
+          <div class="bar"><div id="hp-fill" class="fill hp"></div></div>
+          <div class="bar-label">ARMOR <span id="armor-val">80/80</span></div>
+          <div class="bar"><div id="armor-fill" class="fill armor"></div></div>
+          <div class="bar-label">STAMINA</div>
+          <div class="bar slim"><div id="stam-fill" class="fill stam"></div></div>
+          <div class="bar-label">XP <span id="xp-val">0/100</span></div>
+          <div class="bar slim"><div id="xp-fill" class="fill xp"></div></div>
+        </div>
+
+        <div class="card right">
+          <div id="mission-title" class="accent">MISSION 1: DEAD CITY RECON</div>
+          <div id="mission-obj" class="muted">Clear Dead City Hostiles (0/3)</div>
+          <div id="credits-text" class="credits">CREDITS: 250 · SP: 2</div>
+          <div id="perf-text" class="perf">FPS: -- · 0.0 ms</div>
+        </div>
+      </div>
+
+      <div id="boss-hud" class="boss-hud hidden">
+        <div id="boss-name" class="boss-name">IRON JUGGERNAUT</div>
+        <div class="boss-bar"><div id="boss-fill" class="boss-fill"></div></div>
+      </div>
+
+      <div id="crosshair" class="crosshair">
+        <div class="ch-ring"></div>
+        <div id="hit-marker" class="hit-marker hidden">×</div>
+      </div>
+
+      <div id="damage-layer" class="damage-layer"></div>
+      <div id="prompt-banner" class="prompt hidden"></div>
+
+      <div class="hud-bottom">
+        <div class="controls-pill">
+          WASD Move · Shift Sprint · C Crouch · V Slide · LMB/F Fire · Q/RMB ADS · R Reload · 1-0 Weapons · M Map · U Armory · K Skills · E Interact · Esc Pause
+        </div>
+        <div class="card weapon-card">
+          <div id="weapon-name" class="accent">[1] VX-11 ASSAULT RIFLE</div>
+          <div id="ammo-text" class="ammo">30 / 180</div>
+          <div id="attach-text" class="muted">Attachments: None</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu-overlay" class="overlay">
+      <div class="panel wide">
+        <div class="kicker">AETHER3D EXTREME BENCHMARK</div>
+        <h1 id="menu-title">PROJECT BLACK VEIL</h1>
+        <p id="menu-subtitle">Tactical 3D RPG Shooter · 4 Maps · 10 Weapons · Attachments · 2 Bosses</p>
+        <div id="menu-buttons" class="btn-col">
+          <button id="btn-start" type="button">Start New Operation</button>
+          <button id="btn-continue" type="button" disabled>Continue Saved Operation</button>
+          <button id="btn-settings" type="button">Graphics &amp; Audio Settings</button>
+        </div>
+        <div id="settings-panel" class="settings hidden">
+          <label>Graphics Preset
+            <select id="opt-quality">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high" selected>High</option>
+              <option value="ultra">Ultra</option>
+            </select>
+          </label>
+          <label>Audio Enabled <input id="opt-audio" type="checkbox" checked /></label>
+          <button id="btn-settings-back" type="button">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactical Map Selector -->
+    <div id="map-modal" class="overlay hidden">
+      <div class="panel wide">
+        <h2>TACTICAL DEPLOYMENT MAP</h2>
+        <p>Select an operation sector to deploy immediately.</p>
+        <div class="btn-col">
+          <button type="button" data-map="dead-city">Map A: Dead City (Urban Ruins)</button>
+          <button type="button" data-map="black-forest">Map B: Black Forest (Terrain, River &amp; Rain)</button>
+          <button type="button" data-map="iron-fortress">Map C: Iron Fortress (Boss: Iron Juggernaut)</button>
+          <button type="button" data-map="eclipse-facility">Map D: Eclipse Facility (Boss: Veil Archon)</button>
+        </div>
+        <button id="btn-close-map" type="button" class="mt">Close [M]</button>
+      </div>
+    </div>
+
+    <!-- Armory & Attachments Modal -->
+    <div id="armory-modal" class="overlay hidden">
+      <div class="panel wide">
+        <h2>ARMORY &amp; ATTACHMENTS <span id="armory-cr" class="accent">(250 CR)</span></h2>
+        <div id="armory-weapon-title" class="muted">Active Weapon: [1] VX-11 ASSAULT RIFLE</div>
+        <div id="attachment-list" class="grid-list mt"></div>
+        <button id="btn-upgrade-weapon" type="button">Upgrade Active Weapon Damage +20% [100 CR]</button>
+        <button id="btn-close-armory" type="button" class="mt">Close [U]</button>
+      </div>
+    </div>
+
+    <!-- Skill Tree Modal -->
+    <div id="skill-modal" class="overlay hidden">
+      <div class="panel wide">
+        <h2>TACTICAL SKILL TREE <span id="sp-badge" class="accent">(2 SP)</span></h2>
+        <div id="skill-list" class="grid-list"></div>
+        <button id="btn-close-skills" type="button">Close [K]</button>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>OPERATION PAUSED</h2>
+        <div class="btn-col">
+          <button id="btn-resume" type="button">Resume</button>
+          <button id="btn-save" type="button">Save Operation</button>
+          <button id="btn-restart" type="button">Restart Operation</button>
+          <button id="btn-main-menu" type="button">Main Menu</button>
+        </div>
+        <p id="save-feedback" class="feedback"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/black-veil.ts"></script>
+  </body>
+</html>

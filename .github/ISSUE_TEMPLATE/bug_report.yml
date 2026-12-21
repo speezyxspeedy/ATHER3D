@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible engine defect.
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Affected package
+      placeholder: "@aether3d/geometry"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include the smallest reproducible example and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node/browser version, operating system, and graphics backend.
+    validations:
+      required: true

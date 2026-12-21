@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aether3D — Unified Three.js + Babylon.js Animation Studio</title>
+    <link rel="stylesheet" href="./animation-studio.css" />
+  </head>
+  <body>
+    <canvas id="studio-canvas"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">THREE + BABYLON + AETHER3D</span>
+        <h1>Realistic Character &amp; Skeletal Animation Studio</h1>
+      </div>
+      <div class="state-pills" id="mode-buttons">
+        <button class="pill active" data-state="auto">State Machine (Speed)</button>
+        <button class="pill" data-state="idle">Idle + Breathing</button>
+        <button class="pill" data-state="walk">Walk Cycle</button>
+        <button class="pill" data-state="run">Sprint Cycle</button>
+        <button class="pill" data-state="wave">Action Wave Blend</button>
+      </div>
+      <div class="telemetry" id="telemetry">State: AUTO | ArcRotate Drag to Orbit</div>
+    </header>
+
+    <aside class="inspector">
+      <section class="group">
+        <h2>Locomotion &amp; Gait</h2>
+        <label>
+          Movement Speed (m/s) <span id="val-speed">3.2</span>
+          <input id="ctrl-speed" type="range" min="0" max="8.5" step="0.1" value="3.2" />
+        </label>
+        <label>
+          Step Lift Height (m) <span id="val-step">0.24</span>
+          <input id="ctrl-step" type="range" min="0.05" max="0.45" step="0.01" value="0.24" />
+        </label>
+      </section>
+
+      <section class="group">
+        <h2>SpringBone Physics (Cape)</h2>
+        <label>
+          Spring Stiffness <span id="val-stiff">0.26</span>
+          <input id="ctrl-stiff" type="range" min="0.05" max="0.75" step="0.02" value="0.26" />
+        </label>
+        <label>
+          Wind Turbulence <span id="val-wind">1.4</span>
+          <input id="ctrl-wind" type="range" min="0" max="4" step="0.1" value="1.4" />
+        </label>
+      </section>
+
+      <section class="group">
+        <h2>IK &amp; LookAt Constraints</h2>
+        <label>
+          Head LookAt Weight <span id="val-look">0.90</span>
+          <input id="ctrl-look" type="range" min="0" max="1" step="0.05" value="0.90" />
+        </label>
+        <label>
+          Morph Breathing Flex <span id="val-morph">0.60</span>
+          <input id="ctrl-morph" type="range" min="0" max="1" step="0.05" value="0.60" />
+        </label>
+        <button id="btn-reset-cam" type="button">Reset ArcRotateCamera</button>
+      </section>
+
+      <div class="info-box" id="rig-info">
+        Skeleton Bones: -- | Spring Chain Links: 4 | Solvers: TwoBoneIK + LookAt + LBS Skinning
+      </div>
+    </aside>
+
+    <script type="module" src="./animation-studio.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether3D — Phase 2 Next-Gen Open-World &amp; Simulation Labs</title>
+  <link rel="stylesheet" href="./phase2-labs.css" />
+</head>
+<body>
+  <header id="p2-topbar">
+    <div class="p2-brand">
+      <a class="p2-home" href="./index.html">← Hub</a>
+      <span class="p2-title">Phase 2 Engine Labs</span>
+    </div>
+    <div class="p2-controls">
+      <button id="btn-prev-scene" type="button" title="Previous Scenario">◀</button>
+      <select id="sel-scenario" aria-label="Phase 2 Scenario">
+        <option value="0">01 Multi-Biome World &amp; Caves</option>
+        <option value="1">02 Open-World Streaming &amp; HLOD</option>
+        <option value="2">03 Procedural City &amp; Interiors</option>
+        <option value="3">04 Cloth, Rope &amp; CCD Physics</option>
+        <option value="4">05 Destruction LOD &amp; Denting</option>
+        <option value="5">06 Shallow Water &amp; Fire/Smoke PDE</option>
+        <option value="6">07 Crowd Instancing &amp; Animation</option>
+        <option value="7">08 NavMesh Funnel &amp; RVO Crowds</option>
+        <option value="8">09 SH Light Probes &amp; Lightmaps</option>
+        <option value="9">10 Camera Rail, Gizmo &amp; Asset QA</option>
+      </select>
+      <button id="btn-next-scene" type="button" title="Next Scenario">▶</button>
+      <button id="btn-action" type="button">Trigger Sim / Impact</button>
+      <label class="p2-check"><input id="chk-rail" type="checkbox" /> Camera Rail</label>
+      <button id="btn-audit" type="button">Asset QA</button>
+    </div>
+  </header>
+
+  <canvas id="phase2-canvas"></canvas>
+
+  <footer id="p2-hud">
+    <div id="scene-caption">Loading Phase 2 next-generation validation laboratories...</div>
+    <div id="p2-diag">Initializing WebGL2 Engine...</div>
+  </footer>
+
+  <script type="module" src="./phase2-labs.ts"></script>
+</body>
+</html>

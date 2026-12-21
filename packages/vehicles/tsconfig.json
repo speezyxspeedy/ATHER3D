@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    { "path": "../cameras" },
+    { "path": "../geometry" },
+    { "path": "../lighting" },
+    { "path": "../materials" },
+    { "path": "../math" },
+    { "path": "../scene" },
+    { "path": "../textures" }
+  ]
+}

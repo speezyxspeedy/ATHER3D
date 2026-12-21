@@ -1,0 +1,33 @@
+{
+  "name": "@aether3d/example-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aether3d/ai": "workspace:*",
+    "@aether3d/editor": "workspace:*",
+    "@aether3d/engine": "workspace:*",
+    "@aether3d/exporters": "workspace:*",
+    "@aether3d/inventory": "workspace:*",
+    "@aether3d/loaders": "workspace:*",
+    "@aether3d/modeling": "workspace:*",
+    "@aether3d/navigation": "workspace:*",
+    "@aether3d/particles": "workspace:*",
+    "@aether3d/profiler": "workspace:*",
+    "@aether3d/quests": "workspace:*",
+    "@aether3d/rendering": "workspace:*",
+    "@aether3d/save": "workspace:*",
+    "@aether3d/shader-graph": "workspace:*",
+    "@aether3d/shaders": "workspace:*",
+    "@aether3d/survival": "workspace:*",
+    "@aether3d/terrain": "workspace:*",
+    "@aether3d/textures": "workspace:*",
+    "@aether3d/vegetation": "workspace:*",
+    "@aether3d/vehicles": "workspace:*",
+    "@aether3d/water": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "dev": "vite --host 127.0.0.1"
+  }
+}

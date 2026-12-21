@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1021" />
+    <title>Aether3D · Stylized, Anime, Painterly &amp; Hybrid PBR Laboratories (10 Scenarios)</title>
+    <link rel="stylesheet" href="./stylized-labs.css" />
+  </head>
+  <body>
+    <canvas id="stylized-canvas" aria-label="Aether3D Stylized Rendering Viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D · STYLIZED / ANIME LABS</span>
+        <h1>Cel Shading, Hair/Eye Shaders, Outlines, Kuwahara &amp; Hybrid PBR</h1>
+      </div>
+
+      <div class="scenario-strip">
+        <button id="btn-prev-scene" type="button" class="nav-pill">◀</button>
+        <select id="sel-scenario" aria-label="Stylized Lab Scenario">
+          <option value="0">01 · Anime Character Material Lab</option>
+          <option value="1">02 · Anime Hair &amp; Dual Eye Lab</option>
+          <option value="2">03 · Cel-Shaded Directional Action</option>
+          <option value="3">04 · Toon Shadow &amp; Outline Studio</option>
+          <option value="4">05 · Hand-Painted Material Lab</option>
+          <option value="5">06 · Stylized Forest Atmosphere</option>
+          <option value="6">07 · Anime Sky, Clouds &amp; Monoliths</option>
+          <option value="7">08 · Stylized Water &amp; SSR Coastline</option>
+          <option value="8">09 · Stylized Cel City Skyline</option>
+          <option value="9">10 · Hybrid PBR + Toon World</option>
+        </select>
+        <button id="btn-next-scene" type="button" class="nav-pill">▶</button>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="./volumetric-labs.html">Volumetric Labs</a>
+        <a class="nav-pill" href="./fps.html">VANGUARD ZERO →</a>
+      </div>
+    </header>
+
+    <aside class="controls-panel" aria-label="Stylized Rendering Controls">
+      <div class="control-group">
+        <label for="sel-preset">Stylized Scene Preset (10)</label>
+        <select id="sel-preset">
+          <option value="anime_character" selected>Anime Character Showcase</option>
+          <option value="anime_environment">Anime Stylized Environment</option>
+          <option value="cel_shaded_action">Cel-Shaded Action Game</option>
+          <option value="hand_painted_fantasy">Hand-Painted Fantasy</option>
+          <option value="stylized_low_poly">Stylized Clean Low-Poly</option>
+          <option value="comic_book">Graphic Comic-Book</option>
+          <option value="outline_focused">Outline Focused</option>
+          <option value="painterly_environment">Painterly World (Kuwahara)</option>
+          <option value="semi_realistic_anime">Semi-Realistic Anime</option>
+          <option value="hybrid_pbr_toon">Hybrid PBR + Toon</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="rng-outline">Inverted Hull Outline <span id="val-outline">1.5</span></label>
+        <input id="rng-outline" type="range" min="0" max="4.5" step="0.1" value="1.5" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-bands">Cel Shading Bands <span id="val-bands">3</span></label>
+        <input id="rng-bands" type="range" min="2" max="6" step="1" value="3" />
+      </div>
+
+      <div class="control-group checkboxes">
+        <label class="chk"><input id="chk-edge" type="checkbox" checked /> Depth/Normal Edge Outlines</label>
+        <label class="chk"><input id="chk-kuwahara" type="checkbox" /> Kuwahara Painterly Pass</label>
+        <label class="chk"><input id="chk-ssr" type="checkbox" checked /> Screen-Space Reflections</label>
+      </div>
+
+      <p id="scene-caption" class="caption"></p>
+    </aside>
+
+    <footer id="styl-diag" role="status">Initializing Stylized &amp; Anime Rendering Labs…</footer>
+    <script type="module" src="./stylized-labs.ts"></script>
+  </body>
+</html>

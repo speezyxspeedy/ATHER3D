@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101829" />
+    <title>Aether3D · Stylized World Studio (Benchmarks A–E &amp; World Authoring)</title>
+    <link rel="stylesheet" href="./stylized-world-studio.css" />
+  </head>
+  <body>
+    <canvas id="studio-canvas" aria-label="Aether3D Stylized World Studio Viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D · STYLIZED WORLD STUDIO</span>
+        <h1>Japanese Valley, 13 Visual Styles, Procedural Nature, Waterfalls &amp; AI Composition</h1>
+      </div>
+
+      <div class="benchmark-strip">
+        <select id="sel-benchmark" aria-label="Benchmark World">
+          <option value="japanese_valley" selected>Benchmark A · Stylized Japanese Valley (Hero)</option>
+          <option value="anime_highlands">Benchmark B · Anime Fantasy Highlands</option>
+          <option value="painterly_forest">Benchmark C · Painterly Forest Glade</option>
+          <option value="coastal_cliffs">Benchmark D · Stylized Coastal Cliffside</option>
+          <option value="hybrid_mountain_basin">Benchmark E · Hybrid Realistic-Stylized World</option>
+        </select>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="./stylized-labs.html">10 Stylized Labs</a>
+        <a class="nav-pill" href="./volumetric-labs.html">Volumetric Labs</a>
+        <a class="nav-pill" href="./fps.html">VANGUARD ZERO</a>
+      </div>
+    </header>
+
+    <aside class="studio-sidebar left" aria-label="Style &amp; World Direction Controls">
+      <div class="panel-section">
+        <label for="sel-style">Visual Style Profile (13)</label>
+        <select id="sel-style">
+          <option value="stylized_japanese_landscape" selected>05 · Stylized Japanese Landscape</option>
+          <option value="hand_painted_fantasy">01 · Hand-Painted Fantasy</option>
+          <option value="anime_inspired_3d">02 · Anime-Inspired 3D</option>
+          <option value="cel_shaded_cartoon">03 · Cel-Shaded Cartoon</option>
+          <option value="painterly_environment">04 · Painterly Environment</option>
+          <option value="stylized_nature">06 · Stylized Nature World</option>
+          <option value="low_poly_diorama">07 · Low-Poly Stylized Diorama</option>
+          <option value="storybook_fantasy">08 · Storybook Fantasy World</option>
+          <option value="soft_pastel">09 · Soft Pastel World</option>
+          <option value="dark_fantasy">10 · Stylized Dark Fantasy</option>
+          <option value="stylized_scifi">11 · Stylized Sci-Fi World</option>
+          <option value="hybrid_realistic_stylized">12 · Hybrid Realistic-Stylized</option>
+          <option value="photorealistic_pbr">13 · Photorealistic PBR Baseline</option>
+        </select>
+      </div>
+
+      <div class="panel-section two-col">
+        <div>
+          <label for="sel-season">Season</label>
+          <select id="sel-season">
+            <option value="spring_sakura" selected>Spring Sakura</option>
+            <option value="summer_lush">Summer Lush</option>
+            <option value="autumn_maple">Autumn Maple</option>
+            <option value="winter_frost">Winter Frost</option>
+          </select>
+        </div>
+        <div>
+          <label for="sel-time">Time of Day</label>
+          <select id="sel-time">
+            <option value="golden_hour" selected>Golden Hour</option>
+            <option value="dawn">Dawn Mist</option>
+            <option value="day">Midday Sun</option>
+            <option value="dusk">Twilight Dusk</option>
+            <option value="night">Moonlit Shrine</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <label for="sel-camera">Cinematic Framing / Camera Rail</label>
+        <select id="sel-camera">
+          <option value="valley_panorama" selected>Shot 1 · Valley Overview Panorama</option>
+          <option value="torii_low_approach">Shot 2 · Torii Gate Low Approach</option>
+          <option value="pond_bridge_glide">Shot 3 · Arched Bridge &amp; Pond Glide</option>
+          <option value="waterfall_cascade_view">Shot 4 · Waterfall Gorge Cascade</option>
+          <option value="hero_orbit">Shot 5 · Hero Sanctuary Orbit</option>
+          <option value="cinematic_tour">Auto Cinematic Valley Rail</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <label for="sel-tool">World Authoring Brush (Shift+Click / Click Terrain)</label>
+        <select id="sel-tool">
+          <option value="orbit_inspect" selected>Camera Orbit / Inspect</option>
+          <option value="sculpt_raise">Terrain Brush · Raise Ridge</option>
+          <option value="sculpt_lower">Terrain Brush · Lower Basin</option>
+          <option value="sculpt_flatten">Terrain Brush · Flatten Terrace</option>
+          <option value="sculpt_smooth">Terrain Brush · Smooth Erosion</option>
+          <option value="place_lantern">Place Prop · Stone Toro Lantern</option>
+        </select>
+        <div class="btn-row">
+          <button id="btn-undo" type="button" class="mini-btn">Undo Brush</button>
+          <button id="btn-redo" type="button" class="mini-btn">Redo Brush</button>
+          <button id="btn-ai-plan" type="button" class="mini-btn accent">AI Plan</button>
+        </div>
+      </div>
+
+      <div class="panel-section checkboxes">
+        <label class="chk"><input id="chk-edge" type="checkbox" checked /> Crease &amp; Silhouette Outlines</label>
+        <label class="chk"><input id="chk-kuwahara" type="checkbox" /> Painterly Kuwahara Pass</label>
+        <label class="chk"><input id="chk-godrays" type="checkbox" checked /> Volumetric Haze &amp; Sun Rays</label>
+      </div>
+    </aside>
+
+    <aside class="studio-sidebar right" aria-label="World Composition &amp; QA Diagnostics">
+      <h2>Composition &amp; Quality Audit</h2>
+      <div id="qa-metrics" class="qa-metrics">Waiting for world telemetry…</div>
+      <div id="ai-plan-box" class="ai-plan-box"></div>
+    </aside>
+
+    <footer id="studio-status" role="status">Booting Aether3D Stylized World Studio…</footer>
+    <script type="module" src="./stylized-world-studio.ts"></script>
+  </body>
+</html>

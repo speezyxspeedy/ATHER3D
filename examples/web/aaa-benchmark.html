@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AETHER3D — Unified AAA Graphics &amp; Modeling Benchmark</title>
+    <link rel="stylesheet" href="./animation-studio.css" />
+  </head>
+  <body>
+    <canvas id="studio-canvas"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AAA QUALITY BENCHMARK SUITE</span>
+        <h1>Aether3D — Modeling · Texturing · Materials · Rendering</h1>
+      </div>
+      <div class="state-pills" id="view-buttons">
+        <button class="pill active" data-view="all">Overview</button>
+        <button class="pill" data-view="automotive">A. Automotive</button>
+        <button class="pill" data-view="hardsurface">B. Hard-Surface</button>
+        <button class="pill" data-view="stylized">C. Anime &amp; Stylized</button>
+        <button class="pill" data-view="materials">D. PBR &amp; Imperfections</button>
+        <button class="pill" data-view="environment">E. Terrain &amp; Water</button>
+      </div>
+      <div class="telemetry" id="telemetry">Drag to Orbit · Scroll to Zoom</div>
+    </header>
+
+    <aside class="inspector">
+      <section class="group">
+        <h2>Lighting Environment</h2>
+        <div class="state-pills" id="light-buttons">
+          <button class="pill active" data-light="day">Studio Day</button>
+          <button class="pill" data-light="golden">Golden Hour</button>
+          <button class="pill" data-light="night">Neon Dusk</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Automated Quality Diagnostics</h2>
+        <div class="info-box" id="diag-report" style="font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.5; white-space: pre-wrap;">Running engine audits...</div>
+      </section>
+
+      <section class="group">
+        <h2>AI Knowledge Lookup</h2>
+        <input id="kb-search" type="text" placeholder="Search capabilities (e.g. bevel, baking, anime)" style="width:100%; padding:6px 8px; border-radius:6px; background:#0f172a; color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); font-size:12px;" />
+        <div class="info-box" id="kb-results" style="margin-top:8px; font-size:11px; line-height:1.4;">Type to query AetherKnowledgeBase</div>
+      </section>
+    </aside>
+
+    <script type="module" src="./aaa-benchmark.ts"></script>
+  </body>
+</html>

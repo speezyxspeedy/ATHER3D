@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c16" />
+    <title>Aether3D · Volumetric Rendering &amp; Scattering Laboratories (12 Scenarios)</title>
+    <link rel="stylesheet" href="./volumetric-labs.css" />
+  </head>
+  <body>
+    <canvas id="vol-canvas" aria-label="Aether3D Volumetric Rendering Viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">AETHER3D · VOLUMETRICS</span>
+        <h1>3D Raymarched Fog, Shadows, Lights &amp; Atmospheric Scattering</h1>
+      </div>
+      <div class="scenario-strip">
+        <button id="btn-prev-scene" type="button" class="nav-pill" title="Previous Scenario">◀</button>
+        <select id="sel-scenario" aria-label="Volumetric Laboratory Scenario">
+          <option value="0">01 · Directional Sunlight &amp; God Rays</option>
+          <option value="1">02 · Spotlights in Dense Smoke</option>
+          <option value="2">03 · Point Lights in Atmospheric Fog</option>
+          <option value="3">04 · Building Window Volumetric Shadows</option>
+          <option value="4">05 · Urban Skyscraper Aerial Fog</option>
+          <option value="5">06 · Ground-Level Morning Mist</option>
+          <option value="6">07 · Industrial Warehouse Lighting</option>
+          <option value="7">08 · Forest Volumetric Sunbeams</option>
+          <option value="8">09 · Night Street Lamps in Fog</option>
+          <option value="9">10 · Dynamic Weather &amp; Fog Transitions</option>
+          <option value="10">11 · Moving Objects Carving Shadow Shafts</option>
+          <option value="11">12 · Overlapping Smoke, Dust &amp; Steam Volumes</option>
+          <option value="12">13 · Warm Sunset Multi-Layer Depth</option>
+          <option value="13">14 · Vehicle Headlights &amp; Taillights in Fog</option>
+        </select>
+        <button id="btn-next-scene" type="button" class="nav-pill" title="Next Scenario">▶</button>
+      </div>
+      <div class="nav-links">
+        <a class="nav-pill" href="./world-labs.html">World Labs</a>
+        <a class="nav-pill" href="./fps.html">VANGUARD ZERO →</a>
+      </div>
+    </header>
+
+    <aside class="controls-panel" aria-label="Volumetric Authoring Controls">
+      <div class="control-group">
+        <label for="sel-preset">Volumetric Atmosphere Preset (12)</label>
+        <select id="sel-preset">
+          <option value="clear_atmosphere">Clear Atmosphere</option>
+          <option value="morning_mist">Morning Mist</option>
+          <option value="golden_sunset">Golden Sunset</option>
+          <option value="heavy_urban_fog">Heavy Urban Fog</option>
+          <option value="industrial_smoke">Industrial Smoke</option>
+          <option value="dusty_environment">Dusty Environment</option>
+          <option value="rainy_atmosphere">Rainy Atmosphere</option>
+          <option value="cinematic_storm">Cinematic Storm</option>
+          <option value="night_fog">Night Fog</option>
+          <option value="forest_mist">Forest Mist</option>
+          <option value="mountain_fog">Mountain Fog</option>
+          <option value="cinematic_atmosphere" selected>Cinematic Atmosphere</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sel-quality">Raymarch Quality Tier</label>
+        <select id="sel-quality">
+          <option value="low">Low (10 steps · 0.40x)</option>
+          <option value="medium">Medium (18 steps · 0.50x + Temporal)</option>
+          <option value="high" selected>High (24 steps · 0.55x + CSM + Temporal)</option>
+          <option value="ultra">Ultra (36 steps · 0.75x + 3-Oct Noise)</option>
+          <option value="cinematic">Cinematic (52 steps · 1.00x Full)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="rng-sun-elev">Sun Elevation <span id="val-sun-elev">16°</span></label>
+        <input id="rng-sun-elev" type="range" min="3" max="72" step="1" value="16" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-density">Global Density <span id="val-density">0.012</span></label>
+        <input id="rng-density" type="range" min="0.001" max="0.05" step="0.001" value="0.012" />
+      </div>
+
+      <div class="control-group">
+        <label for="rng-aniso">Mie Anisotropy (g) <span id="val-aniso">0.76</span></label>
+        <input id="rng-aniso" type="range" min="0.0" max="0.90" step="0.02" value="0.76" />
+      </div>
+
+      <div class="control-group checkboxes">
+        <label class="chk"><input id="chk-shadows" type="checkbox" checked /> CSM Volumetric Shadows</label>
+        <label class="chk"><input id="chk-temporal" type="checkbox" checked /> Temporal Reprojection</label>
+        <label class="chk"><input id="chk-clouds" type="checkbox" checked /> Volumetric Cloud Shadows</label>
+      </div>
+
+      <div class="control-group actions">
+        <button id="btn-blast" type="button" class="action-btn">Trigger Smoke Blast Volume</button>
+      </div>
+
+      <p id="scene-caption" class="caption"></p>
+    </aside>
+
+    <footer id="vol-diag" role="status">Initializing Volumetric Rendering Labs…</footer>
+    <script type="module" src="./volumetric-labs.ts"></script>
+  </body>
+</html>

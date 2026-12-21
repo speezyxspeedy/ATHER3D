@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether3D — Project Forge 3D Modeling &amp; Geometry Laboratory (18 Scenes)</title>
+  <link rel="stylesheet" href="./forge-labs.css" />
+</head>
+<body>
+  <header id="forge-topbar">
+    <div class="forge-brand">
+      <a class="forge-home" href="./index.html">← Hub</a>
+      <span class="forge-title">Project Forge · Modeling Workbench</span>
+    </div>
+    <div class="forge-controls">
+      <button id="btn-prev" type="button" title="Previous Scene">◀</button>
+      <select id="sel-scene" aria-label="Project Forge Scene">
+        <option value="0">01 Automotive NURBS &amp; Interior</option>
+        <option value="1">02 Mechanical Gear &amp; Valve Assembly</option>
+        <option value="2">03 Hard-Surface Equipment &amp; Sockets</option>
+        <option value="3">04 Industrial Building &amp; Piping</option>
+        <option value="4">05 Character Base Mannequin</option>
+        <option value="5">06 Stylized Anime Character</option>
+        <option value="6">07 Sculpted Creature (Symmetry)</option>
+        <option value="7">08 Procedural Forest Trees</option>
+        <option value="8">09 Stratified Rocks &amp; Cliffs</option>
+        <option value="9">10 Architectural Facade &amp; CAD</option>
+        <option value="10">11 Procedural Sci-Fi Bulkhead</option>
+        <option value="11">12 Modern Furniture &amp; Sweep Frame</option>
+        <option value="12">13 Cloth Simulation &amp; FFD Lattice</option>
+        <option value="13">14 High-to-Low Raycast Normal/AO Bake</option>
+        <option value="14">15 CSG Booleans &amp; Voxel Remeshing</option>
+        <option value="15">16 High-Poly Bisect, Loop Cut &amp; QEM LOD</option>
+        <option value="16">17 Procedural GeometryGraph Factory</option>
+        <option value="17">18 UV Conformal Unwrap &amp; PLY Export</option>
+      </select>
+      <button id="btn-next" type="button" title="Next Scene">▶</button>
+      <button id="btn-op" type="button">Execute Modeling Op</button>
+      <select id="sel-mode" aria-label="Workspace Shading Mode">
+        <option value="material">Material Preview</option>
+        <option value="wireframe">Topology Stats</option>
+      </select>
+      <button id="btn-export-ply" type="button">Export PLY</button>
+    </div>
+  </header>
+
+  <canvas id="forge-canvas"></canvas>
+
+  <footer id="forge-hud">
+    <div id="forge-caption">Loading Project Forge 3D modeling ecosystem...</div>
+    <div id="forge-diag">Initializing WebGL2 Forge Workbench...</div>
+  </footer>
+
+  <script type="module" src="./forge-labs.ts"></script>
+</body>
+</html>

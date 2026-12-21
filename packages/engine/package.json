@@ -1,0 +1,36 @@
+{
+  "name": "@aether3d/engine",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@aether3d/cameras": "workspace:*",
+    "@aether3d/core": "workspace:*",
+    "@aether3d/ecs": "workspace:*",
+    "@aether3d/geometry": "workspace:*",
+    "@aether3d/gameplay": "workspace:*",
+    "@aether3d/gltf": "workspace:*",
+    "@aether3d/lighting": "workspace:*",
+    "@aether3d/materials": "workspace:*",
+    "@aether3d/math": "workspace:*",
+    "@aether3d/postprocessing": "workspace:*",
+    "@aether3d/renderer-webgl2": "workspace:*",
+    "@aether3d/renderer-webgpu": "workspace:*",
+    "@aether3d/rendering": "workspace:*",
+    "@aether3d/scene": "workspace:*",
+    "@aether3d/textures": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "aether3d",
+  "version": "0.1.0",
+  "description": "Independent zero-dependency TypeScript 3D graphics, PBR/stylized rendering, procedural world, physics, modeling & game engine full library.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/aether3d.cjs",
+  "module": "./dist/aether3d.mjs",
+  "browser": "./dist/aether3d.mjs",
+  "unpkg": "./dist/aether3d.global.min.js",
+  "jsdelivr": "./dist/aether3d.global.min.js",
+  "types": "./dist/aether3d.d.ts",
+  "sideEffects": false,
+  "bin": {
+    "aether": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist",
+    "packages",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/aether3d.d.ts",
+      "import": "./dist/aether3d.mjs",
+      "require": "./dist/aether3d.cjs",
+      "default": "./dist/aether3d.mjs"
+    },
+    "./browser": {
+      "types": "./dist/aether3d.d.ts",
+      "import": "./dist/aether3d.min.mjs",
+      "default": "./dist/aether3d.global.min.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.mjs",
+      "require": "./dist/cli.cjs",
+      "default": "./dist/cli.mjs"
+    },
+    "./ai": { "types": "./dist/modules/ai.d.ts", "import": "./dist/modules/ai.mjs" },
+    "./assets": { "types": "./dist/modules/assets.d.ts", "import": "./dist/modules/assets.mjs" },
+    "./cameras": { "types": "./dist/modules/cameras.d.ts", "import": "./dist/modules/cameras.mjs" },
+    "./core": { "types": "./dist/modules/core.d.ts", "import": "./dist/modules/core.mjs" },
+    "./ecs": { "types": "./dist/modules/ecs.d.ts", "import": "./dist/modules/ecs.mjs" },
+    "./editor": { "types": "./dist/modules/editor.d.ts", "import": "./dist/modules/editor.mjs" },
+    "./engine": { "types": "./dist/modules/engine.d.ts", "import": "./dist/modules/engine.mjs" },
+    "./exporters": { "types": "./dist/modules/exporters.d.ts", "import": "./dist/modules/exporters.mjs" },
+    "./gameplay": { "types": "./dist/modules/gameplay.d.ts", "import": "./dist/modules/gameplay.mjs" },
+    "./geometry": { "types": "./dist/modules/geometry.d.ts", "import": "./dist/modules/geometry.mjs" },
+    "./gltf": { "types": "./dist/modules/gltf.d.ts", "import": "./dist/modules/gltf.mjs" },
+    "./inventory": { "types": "./dist/modules/inventory.d.ts", "import": "./dist/modules/inventory.mjs" },
+    "./lighting": { "types": "./dist/modules/lighting.d.ts", "import": "./dist/modules/lighting.mjs" },
+    "./loaders": { "types": "./dist/modules/loaders.d.ts", "import": "./dist/modules/loaders.mjs" },
+    "./materials": { "types": "./dist/modules/materials.d.ts", "import": "./dist/modules/materials.mjs" },
+    "./math": { "types": "./dist/modules/math.d.ts", "import": "./dist/modules/math.mjs" },
+    "./modeling": { "types": "./dist/modules/modeling.d.ts", "import": "./dist/modules/modeling.mjs" },
+    "./navigation": { "types": "./dist/modules/navigation.d.ts", "import": "./dist/modules/navigation.mjs" },
+    "./networking": { "types": "./dist/modules/networking.d.ts", "import": "./dist/modules/networking.mjs" },
+    "./particles": { "types": "./dist/modules/particles.d.ts", "import": "./dist/modules/particles.mjs" },
+    "./plugins": { "types": "./dist/modules/plugins.d.ts", "import": "./dist/modules/plugins.mjs" },
+    "./postprocessing": { "types": "./dist/modules/postprocessing.d.ts", "import": "./dist/modules/postprocessing.mjs" },
+    "./prefabs": { "types": "./dist/modules/prefabs.d.ts", "import": "./dist/modules/prefabs.mjs" },
+    "./profiler": { "types": "./dist/modules/profiler.d.ts", "import": "./dist/modules/profiler.mjs" },
+    "./quests": { "types": "./dist/modules/quests.d.ts", "import": "./dist/modules/quests.mjs" },
+    "./renderer-webgl2": { "types": "./dist/modules/renderer-webgl2.d.ts", "import": "./dist/modules/renderer-webgl2.mjs" },
+    "./renderer-webgpu": { "types": "./dist/modules/renderer-webgpu.d.ts", "import": "./dist/modules/renderer-webgpu.mjs" },
+    "./rendering": { "types": "./dist/modules/rendering.d.ts", "import": "./dist/modules/rendering.mjs" },
+    "./save": { "types": "./dist/modules/save.d.ts", "import": "./dist/modules/save.mjs" },
+    "./scene": { "types": "./dist/modules/scene.d.ts", "import": "./dist/modules/scene.mjs" },
+    "./serialization": { "types": "./dist/modules/serialization.d.ts", "import": "./dist/modules/serialization.mjs" },
+    "./shader-graph": { "types": "./dist/modules/shader-graph.d.ts", "import": "./dist/modules/shader-graph.mjs" },
+    "./shaders": { "types": "./dist/modules/shaders.d.ts", "import": "./dist/modules/shaders.mjs" },
+    "./survival": { "types": "./dist/modules/survival.d.ts", "import": "./dist/modules/survival.mjs" },
+    "./terrain": { "types": "./dist/modules/terrain.d.ts", "import": "./dist/modules/terrain.mjs" },
+    "./testing": { "types": "./dist/modules/testing.d.ts", "import": "./dist/modules/testing.mjs" },
+    "./textures": { "types": "./dist/modules/textures.d.ts", "import": "./dist/modules/textures.mjs" },
+    "./ui": { "types": "./dist/modules/ui.d.ts", "import": "./dist/modules/ui.mjs" },
+    "./utils": { "types": "./dist/modules/utils.d.ts", "import": "./dist/modules/utils.mjs" },
+    "./vegetation": { "types": "./dist/modules/vegetation.d.ts", "import": "./dist/modules/vegetation.mjs" },
+    "./vehicles": { "types": "./dist/modules/vehicles.d.ts", "import": "./dist/modules/vehicles.mjs" },
+    "./visual-scripting": { "types": "./dist/modules/visual-scripting.d.ts", "import": "./dist/modules/visual-scripting.mjs" },
+    "./water": { "types": "./dist/modules/water.d.ts", "import": "./dist/modules/water.mjs" }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "corepack pnpm -r build && node scripts/build-library.mjs",
+    "build:packages": "corepack pnpm -r build",
+    "build:library": "node scripts/build-library.mjs",
+    "typecheck": "corepack pnpm -r typecheck && corepack pnpm exec tsc -p tsconfig.library.json",
+    "test": "corepack pnpm build && node --test tests/*.test.mjs",
+    "dev": "corepack pnpm build && vite examples/web --host 127.0.0.1",
+    "validate": "node scripts/validate-workspace.mjs",
+    "audit:deps": "node scripts/audit-dependencies.mjs",
+    "check": "corepack pnpm validate && corepack pnpm audit:deps && corepack pnpm typecheck && corepack pnpm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.1"
+  }
+}

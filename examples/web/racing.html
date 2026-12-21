@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aether3D Project Real Drive — 3D Driving Simulator</title>
+    <link rel="stylesheet" href="/racing.css" />
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="race-card">
+          <div id="lap-text" class="big-stat">LAP 1 / 3</div>
+          <div id="pos-text" class="sub-stat">POS 1 / 3</div>
+          <div id="timer-text" class="sub-stat">TIME 00:00.00</div>
+          <div id="best-text" class="sub-stat">BEST --:--.--</div>
+          <div id="mode-badge" class="sub-stat accent">MODE: CIRCUIT RACE</div>
+        </div>
+
+        <div class="hud-center-pills">
+          <button id="btn-cam" class="hud-pill" type="button">CAM: CHASE (C)</button>
+          <button id="btn-trans" class="hud-pill" type="button">AUTO (M)</button>
+          <button id="btn-weather" class="hud-pill" type="button">CLEAR (T)</button>
+          <button id="btn-time" class="hud-pill" type="button">DAY (N)</button>
+          <button id="btn-lights" class="hud-pill" type="button">LIGHTS: ON (L)</button>
+        </div>
+
+        <div class="race-card right">
+          <div id="speed-text" class="big-stat">0 KM/H</div>
+          <div id="gear-text" class="sub-stat">GEAR 1 · 850 RPM · 0 HP</div>
+          <div id="assist-text" class="sub-stat">ABS ON · TCS ON · ESC ON</div>
+          <div id="health-text" class="sub-stat">BODY 100% · TIRE 35°C · ASPHALT</div>
+          <div class="nitro-label">RPM / NITRO BOOST</div>
+          <div class="bar"><div id="rpm-fill" class="fill rpm"></div></div>
+          <div class="bar"><div id="nitro-fill" class="fill"></div></div>
+        </div>
+      </div>
+      <div id="race-banner" class="banner hidden"></div>
+      <div class="hud-bottom">
+        <canvas id="minimap" class="minimap" width="156" height="114"></canvas>
+        <div class="controls-hint">
+          W/S Drive · A/D Steer · Space Handbrake · Shift Nitro · C Camera · M Auto/Manual (Z/X) · L Lights · K Wipers · Q/E Indicators · H Horn · R Reset · Esc Pause
+        </div>
+      </div>
+    </div>
+
+    <div id="menu-overlay" class="overlay">
+      <div class="panel wide">
+        <h1 id="menu-title">PROJECT REAL DRIVE</h1>
+        <p id="menu-subtitle">Aether3D 3D Driving Simulator · 4-Wheel Suspension · 6 Vehicle Classes · 7 Cameras · Dynamic Weather &amp; Traffic</p>
+        <p id="menu-best" class="best-line">Best Lap: --:--.-- · Drift Best: 0 pts</p>
+        <div class="mode-grid" id="mode-select-row">
+          <button class="mode-btn active" data-gamemode="circuit" type="button">Circuit Race</button>
+          <button class="mode-btn" data-gamemode="freeroam" type="button">Free Roam</button>
+          <button class="mode-btn" data-gamemode="timetrial" type="button">Time Trial</button>
+          <button class="mode-btn" data-gamemode="drift" type="button">Drift Challenge</button>
+          <button class="mode-btn" data-gamemode="drag" type="button">Drag Sprint</button>
+        </div>
+        <div class="btn-col">
+          <button id="btn-start" type="button">Start Driving</button>
+          <button id="btn-garage" type="button">Garage &amp; Tuning</button>
+          <button id="btn-quality" type="button">Quality: HIGH</button>
+          <button id="btn-audio" type="button">Engine Audio: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="garage-overlay" class="overlay hidden">
+      <div class="panel garage-panel">
+        <h2>GARAGE &amp; CUSTOMIZATION</h2>
+        <div class="garage-grid">
+          <label>Vehicle Class
+            <select id="gar-vehicle">
+              <option value="sports">Apex GT-R Coupe (RWD Sports)</option>
+              <option value="supercar">Valkyrie X9 Hyper (AWD Supercar)</option>
+              <option value="sedan">Monarch S500 (RWD Sedan)</option>
+              <option value="suv">Atlas Trail 4x4 (AWD SUV)</option>
+              <option value="hatchback">RS-3 Rally Hatch (FWD Hatch)</option>
+              <option value="truck">Titan Hauler V8 (AWD Truck)</option>
+            </select>
+          </label>
+          <label>Paint Finish
+            <select id="gar-finish">
+              <option value="metallic">Metallic Clearcoat</option>
+              <option value="pearl">Pearl Clearcoat</option>
+              <option value="matte">Satin Matte</option>
+              <option value="carbon">Carbon Fiber</option>
+            </select>
+          </label>
+          <label>Paint Color
+            <select id="gar-color">
+              <option value="0xe63946">Crimson Red</option>
+              <option value="0x2b9eff">Cobalt Blue</option>
+              <option value="0xf4a261">Sunset Amber</option>
+              <option value="0x10b981">Emerald Green</option>
+              <option value="0xf8fafc">Glacier White</option>
+              <option value="0x1e293b">Obsidian Slate</option>
+            </select>
+          </label>
+          <label>Rim Style
+            <select id="gar-rim">
+              <option value="sport_5">5-Spoke Alloy</option>
+              <option value="mesh_10">Gold Mesh</option>
+              <option value="offroad_6">Stealth Off-Road</option>
+            </select>
+          </label>
+          <label>Tire Compound
+            <select id="gar-tire">
+              <option value="sport">Sport Radial</option>
+              <option value="street">All-Season Street</option>
+              <option value="slick">Racing Slick</option>
+              <option value="offroad">All-Terrain Off-Road</option>
+            </select>
+          </label>
+          <label>Rear Spoiler
+            <select id="gar-spoiler">
+              <option value="1">Street Lip</option>
+              <option value="0">None</option>
+              <option value="2">GT Carbon Wing</option>
+            </select>
+          </label>
+          <label>Engine Tune
+            <select id="gar-engine">
+              <option value="1">Stage 1 (Stock)</option>
+              <option value="2">Stage 2 (+16% Torque)</option>
+              <option value="3">Stage 3 (+32% Torque)</option>
+            </select>
+          </label>
+          <label>Suspension &amp; Brakes
+            <select id="gar-susp">
+              <option value="1">Street Setup</option>
+              <option value="2">Sport Coilovers</option>
+              <option value="3">Track Spec</option>
+            </select>
+          </label>
+        </div>
+        <p id="gar-stats" class="best-line">Mass: 1420 kg · Peak: 470 Nm · RWD · Grip 1.25</p>
+        <div class="btn-col">
+          <button id="btn-garage-apply" type="button">Apply &amp; Save Build</button>
+          <button id="btn-garage-close" type="button">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>SIMULATION PAUSED</h2>
+        <div class="btn-col">
+          <button id="btn-resume" type="button">Resume</button>
+          <button id="btn-open-garage" type="button">Garage &amp; Tuning</button>
+          <button id="btn-restart" type="button">Restart Session</button>
+          <button id="btn-menu" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/racing.ts"></script>
+  </body>
+</html>

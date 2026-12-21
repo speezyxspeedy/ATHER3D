@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1018" />
+    <title>VANGUARD ZERO — Aether3D Tactical FPS</title>
+    <link rel="stylesheet" href="./fps.css" />
+  </head>
+  <body>
+    <canvas id="fps-canvas" aria-label="Vanguard Zero 3D First-Person Shooter"></canvas>
+
+    <!-- Damage & Low-Health Vignette -->
+    <div id="damage-vignette" class="damage-vignette"></div>
+    <div id="boot-error" class="boot-error hidden" role="alert"></div>
+
+    <!-- Dynamic Tactical Crosshair + Hitmarker -->
+    <div id="crosshair" class="crosshair">
+      <div class="ch-tick ch-top"></div>
+      <div class="ch-tick ch-bottom"></div>
+      <div class="ch-tick ch-left"></div>
+      <div class="ch-tick ch-right"></div>
+      <div class="ch-center"></div>
+      <div id="hitmarker" class="hitmarker hidden">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <header class="hud-top">
+        <div class="hud-card mission-card">
+          <div class="kicker">OP: BLACKSITE YARD</div>
+          <div id="wave-text" class="wave-title">WAVE 1 · BREACH</div>
+          <div id="hostiles-text" class="subline">Hostiles Remaining: 4</div>
+        </div>
+
+        <div class="compass-bar">
+          <span id="posture-badge" class="pill-tag">STAND</span>
+          <span id="compass-heading" class="heading-readout">000° N</span>
+          <span id="perf-text" class="pill-tag muted">-- FPS</span>
+        </div>
+
+        <div id="kill-feed" class="kill-feed"></div>
+      </header>
+
+      <div id="wave-banner" class="wave-banner hidden">
+        <div id="banner-title">WAVE 1 INCOMING</div>
+        <div id="banner-sub">Neutralize hostile strike squad</div>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="hud-card vitals-card">
+          <div class="stat-row">
+            <span class="label">HEALTH</span>
+            <span id="hp-text" class="val">100</span>
+          </div>
+          <div class="bar-track"><div id="hp-fill" class="bar-fill hp"></div></div>
+
+          <div class="stat-row">
+            <span class="label">ARMOR</span>
+            <span id="armor-text" class="val">60</span>
+          </div>
+          <div class="bar-track"><div id="armor-fill" class="bar-fill armor"></div></div>
+
+          <div class="stat-row">
+            <span class="label">STAMINA</span>
+            <span id="stamina-text" class="val">100%</span>
+          </div>
+          <div class="bar-track slim"><div id="stamina-fill" class="bar-fill stamina"></div></div>
+        </div>
+
+        <div class="controls-strip">
+          WASD Move · Shift Sprint · Space Jump · C Crouch · Q/E Lean · LMB Fire · RMB/V ADS · R Reload · B Mode · 1/2 Rifle · Esc Pause
+        </div>
+
+        <div class="hud-card weapon-card">
+          <div class="weapon-header">
+            <span id="weapon-name" class="weapon-title">MK-18 MOD 1 CARBINE</span>
+            <span id="fire-mode-badge" class="mode-badge">AUTO</span>
+          </div>
+          <div class="ammo-row">
+            <span id="mag-text" class="ammo-mag">30</span>
+            <span class="ammo-sep">/</span>
+            <span id="reserve-text" class="ammo-reserve">180</span>
+          </div>
+          <div id="reload-bar-wrap" class="bar-track slim hidden">
+            <div id="reload-fill" class="bar-fill reload"></div>
+          </div>
+          <div class="score-row">
+            <span>SCORE: <strong id="score-text">0</strong></span>
+            <span>KILLS: <strong id="kills-text">0</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Main Menu / Tactical Pause Overlay -->
+    <div id="menu-overlay" class="overlay">
+      <div class="briefing-panel">
+        <div class="brand-badge">AETHER3D TACTICAL ENGINE · PBR + 4-CASCADE SHADOWS</div>
+        <h1 id="menu-title">VANGUARD ZERO</h1>
+        <p id="menu-subtitle">
+          First-Person 3D Tactical Rifle Shooter · Skeletal IK Soldiers · Physically Based Ballistics
+        </p>
+
+        <div class="settings-grid">
+          <label>
+            Mouse Sensitivity <span id="val-sens">1.00x</span>
+            <input id="opt-sens" type="range" min="0.4" max="2.4" step="0.05" value="1.0" />
+          </label>
+          <label>
+            Field of View <span id="val-fov">74°</span>
+            <input id="opt-fov" type="range" min="62" max="92" step="1" value="74" />
+          </label>
+          <label>
+            Graphics Shadow Quality
+            <select id="opt-quality">
+              <option value="low">Low (1024 · 2 Cascades)</option>
+              <option value="medium">Medium (1024 · 3 Cascades)</option>
+              <option value="high" selected>High (2048 · 4 Cascades)</option>
+              <option value="ultra">Ultra (2048 · 4 Cascades)</option>
+            </select>
+          </label>
+          <label>
+            Environment &amp; Weather
+            <select id="opt-weather">
+              <option value="clear" selected>Clear Daylight</option>
+              <option value="rain">Rain &amp; Puddles (Key T)</option>
+              <option value="thunderstorm">Thunderstorm + Ripples</option>
+              <option value="fog">Volumetric Height Fog</option>
+              <option value="snow">Snow Accumulation</option>
+            </select>
+          </label>
+          <label>
+            Volumetric Atmosphere (Key G)
+            <select id="opt-atmosphere">
+              <option value="clear_atmosphere" selected>Clear Tactical Atmosphere</option>
+              <option value="morning_mist">Morning Golden Mist</option>
+              <option value="golden_sunset">Golden Sunset</option>
+              <option value="heavy_urban_fog">Heavy Urban Compound Fog</option>
+              <option value="industrial_smoke">Industrial Compound Smoke</option>
+              <option value="dusty_environment">Dusty Desert Compound</option>
+              <option value="rainy_atmosphere">Stormy Rain Scatter</option>
+              <option value="cinematic_storm">Cinematic Storm</option>
+              <option value="night_fog">Night Tactical Fog</option>
+              <option value="cinematic_atmosphere">Cinematic Sun Shafts</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            <span>Procedural Tactical Audio</span>
+            <input id="opt-audio" type="checkbox" checked />
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-deploy" type="button" class="btn-primary">DEPLOY TO OPERATION</button>
+          <button id="btn-restart" type="button" class="btn-secondary hidden">RESTART OPERATION</button>
+        </div>
+
+        <div class="keys-legend">
+          <div><strong>Move / Sprint</strong>: WASD / Shift</div>
+          <div><strong>Crouch / Jump</strong>: C / Space</div>
+          <div><strong>Lean Left / Right</strong>: Q / E</div>
+          <div><strong>Fire / ADS Sight</strong>: LMB / RMB or V</div>
+          <div><strong>Reload / Fire Mode</strong>: R / B</div>
+          <div><strong>Switch Rifle</strong>: 1 (MK-18) / 2 (M110 DMR)</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      if (window.location.protocol === 'file:') {
+        var el = document.getElementById('boot-error');
+        if (el) {
+          el.classList.remove('hidden');
+          el.innerHTML = '<strong>Launch via local Vite server</strong><br/>Browsers block TypeScript module imports over <code>file://</code>.<br/>Run <code>corepack pnpm dev</code> (or <code>npx vite examples/web</code>) and open <code>http://127.0.0.1:5173/fps.html</code>.';
+        }
+      }
+    </script>
+    <script type="module" src="./fps.ts"></script>
+  </body>
+</html>

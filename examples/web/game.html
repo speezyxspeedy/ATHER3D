@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09131c" />
+    <title>Aether3D | Crystal Run</title>
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body>
+    <canvas id="viewport" aria-label="Crystal Run 3D game"></canvas>
+    <header class="hud">
+      <a class="back-link" href="./">← Graphics demo</a>
+      <div class="brand">AETHER<span>3D</span> <b>/</b> CRYSTAL RUN</div>
+      <div class="stats">
+        <div><small>CRYSTALS</small><strong id="score">0 / 8</strong></div>
+        <div><small>TIME</small><strong id="timer">00:00</strong></div>
+      </div>
+      <button id="pause" class="pause-button" type="button" aria-label="Pause game" disabled>Ⅱ</button>
+    </header>
+    <p id="objective" class="objective">Find every crystal, then reach the exit.</p>
+    <div class="controls-hint">WASD / ARROWS <span>MOVE</span><i></i> SPACE <span>JUMP</span><i></i> ESC <span>PAUSE</span><i></i> R <span>RESET</span></div>
+    <div id="overlay" class="overlay">
+      <section class="dialog" aria-labelledby="overlay-title">
+        <p id="overlay-kicker" class="kicker">AETHER3D GAMEPLAY SAMPLE</p>
+        <h1 id="overlay-title">Crystal Run</h1>
+        <p id="overlay-description">Collect all eight crystals and make it to the gate. Watch your footing around the blocks.</p>
+        <button id="overlay-action" class="primary-button" type="button">Start game</button>
+        <p class="gamepad-hint">Gamepad supported · Left stick to move · A / Cross to jump</p>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <script type="module" src="./game.ts"></script>
+  </body>
+</html>
